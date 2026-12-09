@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the preprint."
+title: "Timesheet for Agents"
+type: software
+authors:
+  - family-names: "Encarnação"
+    given-names: "Robert"
+license: MIT
+repository-code: "https://github.com/delimiterbob/Timesheet-for-Agents"
+preferred-citation:
+  type: article
+  title: "Timesheet for Agents: What an Effort Dashboard Shows About a Team of AI Agents, and Whether to Sign It"
+  authors:
+    - family-names: "Encarnação"
+      given-names: "Robert"
+  year: 2026
+  status: preprint
+  url: "https://bitandbeing.com/research/timesheet-for-agents/"
