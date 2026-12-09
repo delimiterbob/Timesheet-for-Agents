@@ -1,6 +1,6 @@
 """Rerun the paper's checks on the published books. Standard library only.
 Usage: python audit.py
-Reads data/books.csv, data/judge_answers.csv and data/invented_tickets.csv."""
+Reads data/books.csv, data/judge_answers.csv, data/invented_tickets.csv and data/rerun_answers.csv."""
 import collections, csv, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -129,6 +129,24 @@ def main():
     goal = [r for r in books if r["names_goal"] == "1"]
     print(f"   reopened: {len(re)} ({sum(num(r['human_hours']) for r in re):.1f} hours)   names its goal: {len(goal)} "
           f"({100 * sum(num(r['human_hours']) for r in goal) / H:.1f}% of hours)")
+
+
+    print("9. The rerun without role tags and line counts (the first judge again, on the second judge's sample)")
+    run = {name: {r["id"]: r for r in load("rerun_answers.csv") if r["run"] == name} for name in ("unchanged", "stripped")}
+    ids = sorted(i for i in run["unchanged"] if i in run["stripped"] and i in first)
+    hours = {r["id"]: num(r["human_hours"]) for r in books}
+    sets = (("first run", first), ("unchanged", run["unchanged"]), ("stripped", run["stripped"]))
+    for field in ("served", "would_hire", "evidence"):
+        print(f"   {field:10s} differs on, of {len(ids)}: " + ", ".join(
+            f"{sets[a][0]} vs {sets[b][0]} {sum(sets[a][1][i][field] != sets[b][1][i][field] for i in ids)}"
+            for a, b in ((1, 0), (2, 0), (2, 1))))
+    for name, ans in sets:
+        c = collections.Counter()
+        for i in ids:
+            c[ans[i]["served"]] += hours[i]
+        s = share(c)
+        print(f"   {name:9s} customer {s.get('customer', 0):.1f}%  organization {s.get('organization', 0):.1f}%  "
+              f"model hours {sum(num(ans[i]['human_hours']) for i in ids):.1f}")
 
 
 main()

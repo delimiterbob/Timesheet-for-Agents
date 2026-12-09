@@ -15,6 +15,7 @@ per-ticket books for one team of eight agents over 14 days, and a script that re
 | `audit.py` | Reruns the paper's checks on the books. Standard library only |
 | `data/books.csv` | One row per closed ticket: role, type, lines, hours, cost, tokens. 1,259 rows |
 | `data/judge_answers.csv` | Two model judges' answers per ticket: who it served, would a manager have hired for it, evidence, hours |
+| `data/rerun_answers.csv` | The first judge again on 150 of the tickets, twice: once unchanged, once with role tags and line counts removed |
 | `data/invented_tickets.csv` | The judges' answers on 14 invented tickets with known answers |
 | `data/invented_ticket_texts.csv` | The 14 invented tickets themselves: intended answer, title, description, closing comment |
 | `judge_instructions.md` | What the judges were told, word for word, and what they saw of each ticket |
@@ -24,7 +25,8 @@ per-ticket books for one team of eight agents over 14 days, and a script that re
     python audit.py
 
 It prints the headline, hours by role, the arithmetic check, the totals and shares under other rates, the
-model's own estimate, who the work served, the checks on the judge, and the thin tickets.
+model's own estimate, who the work served, the checks on the judge, the thin tickets, and the rerun without
+role tags.
 
 To see what a rate does, change it in `formula.py` and run the audit again.
 
